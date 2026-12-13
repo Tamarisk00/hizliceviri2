@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hazırlık Takip</title>
+<meta name="claude:search" content="Anadolu Üniversitesi İngilizce hazırlık B seviyesi 2026-2027 güz dönemi için konu, çalışma süresi, tekrar ve hata defteri takip uygulaması. Müfredat haftalarına göre üniteleri işaretlersin, günlük çalışmanı kaydedersin, aralıklı tekrar günlerini görürsün.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e7c86">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:wght@600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3f4;--surf:#fff;--ink:#12303a;--mut:#5d7680;--line:#cfdcdf;--acc:#0e7c86;--acc2:#e8a317;--ok:#2f8f5b;--bad:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1f;--surf:#172a30;--ink:#e6f0f2;--mut:#94adb4;--line:#27434b;--acc:#3fc1cc;--acc2:#f0b94a;--ok:#5cc88c;--bad:#f08a5a}}
+:root[data-theme="dark"]{--bg:#0f1b1f;--surf:#172a30;--ink:#e6f0f2;--mut:#94adb4;--line:#27434b;--acc:#3fc1cc;--acc2:#f0b94a;--ok:#5cc88c;--bad:#f08a5a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:640px;margin:0 auto;padding:16px 14px 88px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+h1{font-size:26px}h2{font-size:19px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:2px 0 14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.mut{color:var(--mut);font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.big{font-family:Fraunces,Georgia,serif;font-size:30px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;padding:12px 2px;min-height:48px}
+nav button[aria-selected="true"]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px var(--acc)}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 14px;min-height:44px}
+:root[data-theme="dark"] .btn{color:#06242a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06242a}}
+.btn.ghost{background:none;color:var(--acc);border:1px solid var(--line)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%;min-height:44px}
+.f{display:grid;gap:8px;margin-bottom:8px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 12px;min-height:36px;font-size:14px;white-space:nowrap}
+.st.s1{background:var(--acc2);border-color:var(--acc2);color:#2a1d00}
+.st.s2{background:var(--ok);border-color:var(--ok);color:#fff}
+.wk{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 6px}
+.tag{display:inline-block;font-size:13px;border-radius:5px;padding:1px 7px;background:var(--acc2);color:#2a1d00;margin-left:6px}
+.due{border-left:4px solid var(--bad)}
+.chip{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:5px;padding:2px 8px;margin:2px 4px 2px 0}
+button.chip{background:none;color:var(--ink);min-height:36px;padding:4px 10px;cursor:pointer}
+.chip.on,button.chip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.hide{display:none}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Hazırlık Takip</h1>
+<p class="sub">Anadolu Üniv. B seviyesi · 2026–2027 Güz</p>
+<section id="v-bugun"></section>
+<section id="v-konu" class="hide"></section>
+<section id="v-calisma" class="hide"></section>
+<section id="v-hata" class="hide"></section>
+</main>
+<nav role="tablist">
+<button role="tab" data-v="bugun" aria-selected="true">Bugün</button>
+<button role="tab" data-v="konu" aria-selected="false">Konular</button>
+<button role="tab" data-v="calisma" aria-selected="false">Çalışma</button>
+<button role="tab" data-v="hata" aria-selected="false">Hatalar</button>
+</nav>
+<script>
+// [hafta, başlangıç, bitiş, [[kod, ad, saat]...], [[tarih, ad]...]]
+var W=[
+[1,"2026-09-23","2026-09-25",[["1A","Profiles",10],["1B","Life Maps",4]],[]],
+[2,"2026-09-28","2026-10-02",[["1B-W","Writing: letter of application",2],["1C","What Next?",6],["1D","English in Action",4],["2A","What Happened?",5],["2B","Memories",4]],[]],
+[3,"2026-10-05","2026-10-09",[["Pack-P","Writing: Paragraph",6],["2C","Culture Shock",6],["2D","English in Action",4],["AP1","Academic Pack Unit 1",4]],[["2026-10-06","Quiz 1"]]],
+[4,"2026-10-12","2026-10-16",[["3A","Bucket Lists",6],["3B","Catching up",5],["3C","My Kind of Town",6],["3D","English in Action",4]],[["2026-10-15","Task 1 (Yazma)"]]],
+[5,"2026-10-19","2026-10-23",[["4A","The Internet Generation",6],["4B","Popular Brands",6],["4C","Favorite Films",8]],[["2026-10-20","Task 2 (Yazma)"],["2026-10-22","Quiz 2"]]],
+[6,"2026-10-26","2026-10-30",[["4D","English in Action",4],["AP6","Academic Pack Unit 6",4],["5A","How does it look?",4]],[]],
+[7,"2026-11-02","2026-11-06",[["5A-W","Writing: informal email",2],["5B","Living Space",6],["5C","Eating Well",6],["5D","English in Action",4],["MCT","Mid-course Test",2]],[["2026-11-03","Quiz 3"],["2026-11-05","Task 3 (Konuşma)"]]],
+[8,"2026-11-09","2026-11-11",[],[["2026-11-09","Ara sınav haftası (9–11 Kasım)"]]],
+[9,"2026-11-16","2026-11-20",[["Pack-E","Writing: Opinion Essay",10],["6A","Life without...",6],["6B","A Difficult Choice",6]],[]],
+[10,"2026-11-23","2026-11-27",[["6C","Take Action!",4],["6D","English in Action",4],["7A","New Skills",6],["7B","Life Events",6]],[["2026-11-26","Quiz 4"]]],
+[11,"2026-11-30","2026-12-04",[["7C","Trip of a Lifetime",5],["7D","English in Action",4],["8A","Changing Rules",6],["8B","Who Says I Can't",6]],[["2026-12-01","Task 4 (Yazma)"]]],
+[12,"2026-12-07","2026-12-11",[["8C","Natural World",6],["8D","English in Action",4],["9A","Shopping",8]],[["2026-12-08","Quiz 5"]]],
+[13,"2026-12-14","2026-12-18",[["9B","What if...?",6],["9C","Is it Art?",6],["9D","English in Action",4],["AP10","Academic Pack Unit 10",4]],[["2026-12-17","Task 5 (Yazma)"]]],
+[14,"2026-12-21","2026-12-25",[["10A","Education",7],["10B","Green Cities",7]],[["2026-12-24","Quiz 6"]]],
+[15,"2026-12-28","2027-01-01",[["10C","What's in a Job?",7],["10D","English in Action",4],["ECT","End of Course Test",3],["REV","Revision",8]],[["2026-12-29","Task 6 (Konuşma)"],["2027-01-04","FINAL SINAVLARI (4–6 Ocak)"]]]
+];
+var SK=["Gramer","Kelime","Okuma","Dinleme","Yazma","Konuşma"],ST=["Başlamadım","Çalışıyorum","Bitti"],GAP=[1,3,7,30];
+var S={u:{},log:[],err:[]};
+try{var r=localStorage.getItem("hz1");if(r)S=JSON.parse(r)}catch(e){}
+function save(){try{localStorage.setItem("hz1",JSON.stringify(S))}catch(e){}}
+function iso(d){var z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)}
+function T(){return iso(new Date())}
+function day(s){return new Date(s+"T12:00:00")}
+function diff(a,b){return Math.round((day(b)-day(a))/864e5)}
+function add(s,n){var d=day(s);d.setDate(d.getDate()+n);return iso(d)}
+function fd(s){return day(s).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function units(){var a=[];W.forEach(function(w){w[3].forEach(function(u){a.push({w:w[0],id:u[0],n:u[1],h:u[2]})})});return a}
+function curWeek(){var t=T();for(var i=0;i<W.length;i++){if(t<=W[i][2])return W[i]}return W[W.length-1]}
+function mondayOf(s){var d=day(s),g=(d.getDay()+6)%7;d.setDate(d.getDate()-g);return iso(d)}
+function reviews(){var o=[],t=T();units().forEach(function(u){var x=S.u[u.id];if(x&&x.s==2&&x.d){GAP.forEach(function(g,i){var dd=add(x.d,g);var done=(x.r||[]).indexOf(i)>-1;if(!done&&dd<=t)o.push({u:u,i:i,dd:dd,g:g})})}});return o}
+function upd(id,fn){S.u[id]=S.u[id]||{s:0};fn(S.u[id]);save();render()}
+function cycle(id){upd(id,function(x){x.s=(x.s+1)%3;if(x.s==2){x.d=T();x.r=[]}else{delete x.d;delete x.r}})}
+var DB={'1A':[6,'present simple and present continuous','personal details','R',86],'1B':[8,'be going to and present continuous','personal characteristics','W',87],'1C':[10,'will for prediction','describing change','L',88],'1D':[12,'make and respond to suggestions'],
+'2A':[14,'past simple and past continuous','describing feelings and events','R',89],'2B':[16,'used to','memories','W',90],'2C':[18,'so/such...that; too...to; not...enough to','feelings and reactions','L',91],'2D':[20,'show interest in a conversation'],
+'3A':[22,'present perfect and past simple','experiences','R',92],'3B':[24,'present perfect continuous and present perfect simple','keeping in touch/catching up','L',93],'3C':[26,'articles','features of a town','W',94],'3D':[28,'ask for, follow and give directions'],
+'4A':[30,'comparatives','lifestyles','L',95],'4B':[32,'superlatives','products and services','W',96],'4C':[34,'defining relative clauses','types of film','R',97],'4D':[36,'ask for and give opinions'],
+'5A':[38,'modal verbs: possibility and deduction','describing clothes and appearance','W',98],'5B':[40,'zero and first conditional','places to live','R',99],'5C':[42,'quantifiers','describing food','L',100],'5D':[44,'give instructions and ask for information'],
+'6A':[46,'second conditional','everyday activities','L',101],'6B':[48,'structures for giving advice','describing bad behaviour and crime','R',102],'6C':[50,'question tags','environmental issues','W',103],'6D':[52,'make and respond to requests'],
+'7A':[54,'modal verbs: ability','skills and abilities','W',104],'7B':[56,'past perfect','milestones','R',105],'7C':[58,'expressing purpose','outdoor equipment','L',106],'7D':[60,'ask for information'],
+'8A':[62,'modal verbs: obligation and necessity','multi-word verbs','W',107],'8B':[64,'passives: present and past','comment adverbs','L',108],'8C':[66,'non-defining relative clauses','geographical features','R',109],'8D':[68,'make excuses and apologise'],
+'9A':[70,'the passive: all tenses','shopping','R',110],'9B':[72,'third conditional','strong and weak adjectives','W',111],'9C':[74,'short responses with so, neither/nor, too/either','describing art','L',112],'9D':[76,'make complaints'],
+'10A':[78,'reported statements','education','W',113],'10B':[80,'verb patterns','suggestions and improvements','R',114],'10C':[82,'reported questions','work activities','L',115],'10D':[84,'ask and answer interview questions']};
+var DV={R:'Okuma',L:'Dinleme',W:'Yazma'};
+function sk(id){var d=DB[id];if(!d)return[];if(d.length==2)return['Fonksiyon','Check and Reflect'];return['Gramer','Kelime',DV[d[3]],'Konuşma']}
+function lb(id,s){var d=DB[id];if(d&&d.length>2&&s==DV[d[3]])return s+' s.'+d[4];return s}
+function info(id){var d=DB[id];if(!d)return'';return 'sayfa '+d[0]+' · '+d[1]+(d[2]?' · '+d[2]:'')+'<br>'}
+function tk(id,s){upd(id,function(x){x.k=x.k||[];var i=x.k.indexOf(s);if(i>-1)x.k.splice(i,1);else x.k.push(s)})}
+function doReview(id,i){upd(id,function(x){x.r=(x.r||[]).concat(i)})}
+function tabs(v){["bugun","konu","calisma","hata"].forEach(function(k){document.getElementById("v-"+k).classList.toggle("hide",k!=v)});
+document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.v==v)});window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){tabs(b.dataset.v)}});
+function weekMin(){var m=mondayOf(T()),e=add(m,6),t=0;S.log.forEach(function(l){if(l.d>=m&&l.d<=e)t+=l.m});return t}
+function bugun(){
+var t=T(),w=curWeek(),us=units(),dn=us.filter(function(u){return S.u[u.id]&&S.u[u.id].s==2}).length;
+var wu=w[3],wd=wu.filter(function(u){return S.u[u[0]]&&S.u[u[0]].s==2}).length;
+var tm=0;S.log.forEach(function(l){if(l.d==t)tm+=l.m});
+var wm=weekMin(),h='';
+h+='<div class="card"><div class="mut">Şu anki hafta</div><div class="big">Hafta '+w[0]+'</div><div class="mut">'+fd(w[1])+' – '+fd(w[2])+' · bu haftaki üniteler: '+wd+'/'+wu.length+'</div><div class="bar"><i style="width:'+(wu.length?wd/wu.length*100:0)+'%"></i></div></div>';
+h+='<div class="card"><div class="row"><div><div class="mut">Bugün çalışılan</div><div class="big">'+Math.floor(tm/60)+' sa '+tm%60+' dk</div></div><div><div class="mut">Hedef: günde 3 saat</div></div></div><div class="bar"><i style="width:'+Math.min(100,tm/180*100)+'%"></i></div><div class="mut" style="margin-top:6px">Bu hafta: '+Math.floor(wm/60)+' sa '+wm%60+' dk / 15 sa</div></div>';
+var rv=reviews();
+h+='<h2>Bugün tekrar et</h2>';
+if(!rv.length)h+='<p class="mut">Tekrar bekleyen konu yok. Bir üniteyi "Bitti" yapınca 1, 3, 7 ve 30. günlerde burada görünür.</p>';
+rv.forEach(function(r){h+='<div class="card due row"><div><b>'+esc(r.u.id)+' '+esc(r.u.n)+'</b><div class="mut">'+r.g+'. gün tekrarı'+(r.dd<t?' · '+diff(r.dd,t)+' gün gecikti':'')+'</div></div><button class="btn" onclick="doReview(\''+r.u.id+'\','+r.i+')">Tekrarladım</button></div>'});
+var ex=[];W.forEach(function(x){x[4].forEach(function(e){if(e[0]>=t)ex.push(e)})});ex.sort();
+h+='<h2>Yaklaşan sınavlar</h2>';
+ex.slice(0,5).forEach(function(e){var n=diff(t,e[0]);h+='<div class="card row"><div><b>'+esc(e[1])+'</b><div class="mut">'+fd(e[0])+'</div></div><div class="big" style="font-size:22px">'+(n==0?'Bugün':n+' gün')+'</div></div>'});
+h+='<p class="mut">Toplam ilerleme: '+dn+'/'+us.length+' ünite bitti.</p>';
+document.getElementById("v-bugun").innerHTML=h}
+function konu(){var t=T(),h='';
+W.forEach(function(w){
+h+='<div class="wk"><h2 style="margin:0">Hafta '+w[0]+(t>=w[1]&&t<=w[2]?'<span class="tag">şimdi</span>':'')+'</h2><span class="mut">'+fd(w[1])+' – '+fd(w[2])+'</span></div>';
+w[4].forEach(function(e){h+='<div class="mut" style="margin-bottom:6px">📌 '+esc(e[1])+' · '+fd(e[0])+'</div>'});
+w[3].forEach(function(u){var x=S.u[u[0]]||{s:0};
+h+='<div class="card row"><div><b>'+esc(u[0])+'</b> '+esc(u[1])+'<div class="mut">'+info(u[0])+'önerilen '+u[2]+' sa'+(x.s==2?' · bitti '+fd(x.d):'')+'</div>';
+var ks=sk(u[0]);if(ks.length){h+='<div style="margin-top:4px">';ks.forEach(function(s){var on=(x.k||[]).indexOf(s)>-1;h+='<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="tk(\''+u[0]+'\',\''+s+'\')">'+lb(u[0],s)+'</button>'});h+='</div>'}
+if(x.s==2){h+='<div>';GAP.forEach(function(g,i){h+='<span class="chip'+((x.r||[]).indexOf(i)>-1?' on':'')+'">'+g+'. gün</span>'});h+='</div>'}
+h+='</div><button class="st s'+x.s+'" onclick="cycle(\''+u[0]+'\')">'+ST[x.s]+'</button></div>'})});
+document.getElementById("v-konu").innerHTML=h}
+function calisma(){var o=units().map(function(u){return'<option>'+esc(u.id+' '+u.n)+'</option>'}).join('');
+var h='<div class="card"><div class="f2"><input type="date" id="ld" value="'+T()+'" aria-label="Tarih"><input type="number" id="lm" min="1" placeholder="Dakika" aria-label="Dakika"></div><div class="f2"><select id="ls" aria-label="Beceri">'+SK.map(function(s){return'<option>'+s+'</option>'}).join('')+'</select><select id="lu" aria-label="Ünite"><option value="">Ünite (isteğe bağlı)</option>'+o+'</select></div><button class="btn" id="la" style="width:100%">Kaydet</button></div>';
+h+='<h2>Son 7 gün</h2><div class="card">';
+var mx=1,ds=[];for(var i=6;i>=0;i--){var d=add(T(),-i),m=0;S.log.forEach(function(l){if(l.d==d)m+=l.m});ds.push([d,m]);if(m>mx)mx=m}
+ds.forEach(function(x){h+='<div class="row mut" style="margin:4px 0"><span style="width:56px">'+fd(x[0])+'</span><div class="bar" style="flex:1;margin:0"><i style="width:'+x[1]/Math.max(mx,180)*100+'%"></i></div><span style="width:48px;text-align:right">'+x[1]+' dk</span></div>'});
+h+='</div><h2>Becerilere göre</h2><div class="card">';
+var by={};S.log.forEach(function(l){by[l.s]=(by[l.s]||0)+l.m});var tot=0;SK.forEach(function(s){tot+=by[s]||0});
+SK.forEach(function(s){var m=by[s]||0;h+='<div class="row mut" style="margin:4px 0"><span style="width:76px">'+s+'</span><div class="bar" style="flex:1;margin:0"><i style="width:'+(tot?m/tot*100:0)+'%"></i></div><span style="width:56px;text-align:right">'+m+' dk</span></div>'});
+h+='</div><h2>Kayıtlar</h2>';
+S.log.slice().reverse().slice(0,15).forEach(function(l){h+='<div class="card row"><div>'+l.m+' dk · '+esc(l.s)+'<div class="mut">'+fd(l.d)+(l.u?' · '+esc(l.u):'')+'</div></div><button class="st" onclick="delLog('+l.i+')" aria-label="Sil">Sil</button></div>'});
+document.getElementById("v-calisma").innerHTML=h;
+document.getElementById("la").onclick=function(){var m=parseInt(document.getElementById("lm").value,10);if(!m||m<1)return;
+S.log.push({i:Date.now(),d:document.getElementById("ld").value||T(),m:m,s:document.getElementById("ls").value,u:document.getElementById("lu").value});save();render()}}
+function delLog(i){S.log=S.log.filter(function(l){return l.i!=i});save();render()}
+function hata(){var o=units().map(function(u){return'<option>'+esc(u.id+' '+u.n)+'</option>'}).join('');
+var h='<div class="card"><div class="f"><select id="eu" aria-label="Ünite"><option value="">Ünite seç</option>'+o+'</select><select id="es" aria-label="Beceri">'+SK.map(function(s){return'<option>'+s+'</option>'}).join('')+'</select><textarea id="en" rows="3" placeholder="Hangi soruyu yanlış yaptın? Doğrusu ne?"></textarea></div><button class="btn" id="ea" style="width:100%">Hatayı ekle</button></div>';
+var by={};S.err.forEach(function(e){if(!e.ok)by[e.s]=(by[e.s]||0)+1});
+var ks=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+h+='<h2>En zayıf alanlar</h2>';
+if(!ks.length)h+='<p class="mut">Henüz açık hata yok.</p>';
+ks.forEach(function(k){h+='<span class="chip">'+k+': '+by[k]+'</span>'});
+h+='<h2>Hata defteri</h2>';
+S.err.slice().reverse().forEach(function(e){h+='<div class="card row"><div style="'+(e.ok?'opacity:.55':'')+'"><b>'+esc(e.u||'Genel')+'</b> · '+esc(e.s)+'<div>'+esc(e.n)+'</div><div class="mut">'+fd(e.d)+'</div></div><div><button class="st'+(e.ok?' s2':'')+'" onclick="togErr('+e.i+')">'+(e.ok?'Öğrendim':'Açık')+'</button> <button class="st" onclick="delErr('+e.i+')" aria-label="Sil">Sil</button></div></div>'});
+document.getElementById("v-hata").innerHTML=h;
+document.getElementById("ea").onclick=function(){var n=document.getElementById("en").value.trim();if(!n)return;
+S.err.push({i:Date.now(),d:T(),u:document.getElementById("eu").value,s:document.getElementById("es").value,n:n,ok:0});save();render()}}
+function togErr(i){S.err.forEach(function(e){if(e.i==i)e.ok=e.ok?0:1});save();render()}
+function delErr(i){S.err=S.err.filter(function(e){return e.i!=i});save();render()}
+function render(){bugun();konu();calisma();hata()}
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
